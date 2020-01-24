@@ -4,6 +4,7 @@ Table of contents:
 
 1. Routes - Subscribers and Publishers
 2. Own Message Types
+3. Launch Configuration
 
 ## Routes
 
@@ -87,3 +88,61 @@ Table of contents:
     float64 y
     float64 z
 ```
+
+## Launch Configurations
+
+### Basic Launchfile: `ros_adas2019.launch`
+
+The basic launchfile `ros_adas2019.launch` provides the aforementioned routes, which in turn connects to all custom periphery (see list below).
+Also we have configured some `static_transform_publisher`s for the corresponding sensors, so its easy to visualize them in rqt/rviz.
+This means basic control of the car is possible, but it does not include the front camera as well as the lidar unit.
+Of course you can decide to start those nodes additionally and manage their configuration on your own.
+
+
+- Actuator
+    - Light
+    - Speed
+    - Steering
+    - Emergency Stop
+
+- Battery Voltage
+    - Sensor
+    - Actuator
+
+- Odometry
+    - IMU
+    - Wheel Encoder
+
+- Ranging
+    - Ultrasonic Sensors
+
+
+### Vehicle Launchfile: `vehicle.launch`
+
+The vehicle launchfile `vehicle.launch` provides, in addition to the basics described above, the camera and LiDAR node (see list below).
+We configured another `static_transform_publisher`s for the LiDAR sensor for visualization purposes.
+This includes the configuration of both, including a well performing **camera-calibration for the model cars at FH-Wedel**.
+If you want to use it for different ADAS cars then you might want to calibrate your specific basler camera setup.
+
+
+- Actuator
+    - Light
+    - Speed
+    - Steering
+    - Emergency Stop
+
+- Battery Voltage
+    - Sensor
+    - Actuator
+
+- Cameras
+    - Front Camera (Basler Dart daA1280-54uc)  
+    - (Rear Camera is **not** included)
+
+- Odometry
+    - IMU
+    - Wheel Encoder
+
+- Ranging
+    - LiDAR Scanner
+    - Ultrasonic Sensors

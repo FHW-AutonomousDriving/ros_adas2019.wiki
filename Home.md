@@ -6,7 +6,7 @@ Table of contents:
 2. Own Message Types
 3. Launch Configuration
 
-## Routes
+## Topics
 
 ### Subscribers
 

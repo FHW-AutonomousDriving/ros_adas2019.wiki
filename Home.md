@@ -14,6 +14,7 @@ Table of contents:
     - Type: `std_msgs/Float32`
     - accepts values from -100.0 to 100.0
     - sets the raw speed values of the drive motor
+    - **NOTE:** After hardware reset, software must explicitly send a speed of 0.0 for at least one second. Only then motor will be powered at all.
 - `/adas2019/actuators/steering`
     - Type: `std_msgs/Float32`
     - accepts values from -100.0 to 100.0
@@ -21,7 +22,7 @@ Table of contents:
 
 - `/adas2019/actuator/emergency_stop`
     - Type: `std_msgs/Bool`
-    - **USE WITH CAUTION** - shuts down the relais on the front plate (restart drive arduino to recover). The car does not brake, so the car still might crash into its surroundings! (Take a look at `/adas2019/desired/emergency_brake` supplied by the wheel speed controller in the examples repository)
+    - **USE WITH CAUTION** - shuts down the relay on the front plate (restart drive arduino to recover). The car does not brake, so the car still might crash into its surroundings! (Take a look at `/adas2019/desired/emergency_brake` supplied by the wheel speed controller in the examples repository)
 
 - `/adas2019/lights/head`, `/adas2019/lights/brake`, `/adas2019/lights/indicator_left`, `/adas2019/lights/indicator_right`, `/adas2019/lights/reverse`
     - Type: `std_msgs/Bool`

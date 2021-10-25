@@ -10,12 +10,12 @@ Table of contents:
 
 ### Subscribers
 
-- `/adas2019/actuators/speed`
+- `/adas2019/actuator/speed`
     - Type: `std_msgs/Float32`
     - accepts values from -100.0 to 100.0
     - sets the raw speed values of the drive motor
     - **NOTE:** After hardware reset, software must explicitly send a speed of 0.0 for at least one second. Only then motor will be powered at all.
-- `/adas2019/actuators/steering`
+- `/adas2019/actuator/steering`
     - Type: `std_msgs/Float32`
     - accepts values from -100.0 to 100.0
     - sets the raw steering values of the servo motor (-100 full lock left)

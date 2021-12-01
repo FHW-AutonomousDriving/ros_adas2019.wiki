@@ -46,8 +46,11 @@ Table of contents:
 
 - `/adas2019/odometry/speed`
     - Type: `std_msgs/Float32`
-    - provides current speed (signed: positive means forward)
+    - provides current speed
     - value is averaged from individual wheel speeds
+    - signed: positive means forward
+    - unit: meters per second (configurable)
+    - resolution: dependant on encoder tics
 
 - `/adas2019/odometry/wheel_left/distance`, `/adas2019/odometry/wheel_right/distance`
     - Type: `std_msgs/Float32`
@@ -64,8 +67,6 @@ Table of contents:
 - `/adas2019/ultrasonic/side/left`, `/adas2019/ultrasonic/rear/left`, `/adas2019/ultrasonic/rear/center`, `/adas2019/ultrasonic/rear/right`, `/adas2019/ultrasonic/side/right`
     - Type: `sensor_msgs/Range`
     - each sensor provides its distance in meters
-
-
 
 ## Own Message Types
 
